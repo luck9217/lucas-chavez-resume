@@ -46,14 +46,14 @@ function exportResume() {
     const section = source.cloneNode(true);
     section
       .querySelectorAll(
-        ".eyebrow,.section-heading > p,.filters,.sr-only,.profile-icon,.mini-diagram,.metrics,.text-link",
+        ".eyebrow,.section-heading > p,.filters,.sr-only,.profile-icon,.topology,.preview,.metrics,.text-link",
       )
       .forEach((el) => el.remove());
     section
       .querySelectorAll("[hidden]")
       .forEach((el) => el.removeAttribute("hidden"));
     section.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-    section.querySelectorAll("details").forEach((details) => {
+    section.querySelectorAll("details.other-roles").forEach((details) => {
       const heading = document.createElement("h3");
       heading.textContent = details.querySelector("summary").textContent;
       details.replaceWith(heading, ...details.querySelectorAll("article"));
@@ -91,3 +91,34 @@ window.addEventListener("beforeprint", () => {
 window.addEventListener("afterprint", () => {
   additional.open = wasOpen;
 });
+
+const radio = document.querySelector(".radio");
+const distance = document.querySelector("#distance");
+function updateLink() {
+  const km = distance.valueAsNumber;
+  const db = 20 * Math.log10((4 * Math.PI * km * 1000 * 11e9) / 299792458);
+  radio.querySelector("output").textContent = km.toFixed(2) + " km";
+  distance.setAttribute("aria-valuetext", km.toFixed(2) + " kilometres");
+  document.querySelector("#loss").textContent = db.toFixed(2) + " dB";
+  const end = 88 + ((km - 1) * 348) / 39;
+  document.querySelector("#rx").setAttribute("x", end);
+  document.querySelector("#signal").setAttribute("d", "M42 22H" + (end - 18));
+}
+radio.hidden = false;
+distance.addEventListener("input", updateLink);
+radio.addEventListener("reset", () => requestAnimationFrame(updateLink));
+updateLink();
+const sections = document.querySelectorAll("main > section[id]");
+const navigation = document.querySelectorAll("nav a");
+function highlightSection() {
+  const current = [...sections]
+    .reverse()
+    .find((section) => section.getBoundingClientRect().top <= 155);
+  navigation.forEach((link) => {
+    if (current && link.hash === "#" + current.id)
+      link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("scroll", highlightSection, { passive: true });
+highlightSection();

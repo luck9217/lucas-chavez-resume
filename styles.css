@@ -662,3 +662,279 @@ address {
     margin-bottom: 10px;
   }
 }
+@media screen {
+  :root {
+    --ink: #081a31;
+    --blue: #1056c9;
+    --soft: #f1f6fc;
+    --night: #061123;
+    --cyan: #56efd6;
+  }
+  .site-header,
+  .contact-section,
+  footer,
+  .about-band,
+  #lab {
+    background: var(--night);
+    color: #fff;
+  }
+  .site-header {
+    border-color: #ffffff1c;
+  }
+  .monogram,
+  .hero .button-primary,
+  .contact-section .button-primary {
+    background: var(--cyan);
+    color: var(--night);
+    border-color: transparent;
+  }
+  .monogram {
+    border-radius: 50%;
+  }
+  nav,
+  .socials,
+  .location {
+    color: #cbdbef;
+  }
+  nav a:hover,
+  nav [aria-current],
+  .socials a:hover,
+  .role,
+  h1 span,
+  #lab .eyebrow,
+  #lab .text-link {
+    color: var(--cyan);
+  }
+  .hero {
+    background:
+      radial-gradient(ellipse 45% 90% at 75% 45%, #093573 0%, transparent 78%),
+      var(--night);
+    color: white;
+    border: 0;
+    overflow: hidden;
+  }
+  .hero-grid {
+    padding: 25px 0 40px;
+    grid-template-columns: 1.04fr 1fr;
+  }
+  .stack {
+    background: none;
+    width: 100%;
+    filter: drop-shadow(0 0 19px #188bff33);
+  }
+  .status-dot {
+    background: var(--cyan);
+    box-shadow: 0 0 0 5px #56efd61c;
+  }
+  .intro {
+    color: #bed0e7;
+    max-width: 495px;
+  }
+  .location,
+  .eyebrow,
+  .scale {
+    font:
+      600 13px/1.6 Consolas,
+      monospace;
+  }
+  .location {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .button-outline,
+  .download {
+    background: transparent;
+    border-color: #6a809d;
+    color: #fff;
+  }
+  .button:hover {
+    background: #fff;
+    color: var(--ink);
+    border-color: white;
+  }
+  .button,
+  .filters button,
+  .profile-card,
+  .project-card {
+    transition:
+      transform 0.22s,
+      box-shadow 0.22s,
+      background-color 0.22s;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+  }
+  .profile-grid {
+    counter-reset: profile;
+  }
+  .profile-card {
+    counter-increment: profile;
+    position: relative;
+  }
+  .profile-card:after {
+    content: "0" counter(profile);
+    position: absolute;
+    right: 24px;
+    top: 32px;
+    color: #627795;
+    font:
+      14px Consolas,
+      monospace;
+  }
+  .profile-card:hover,
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px #14376514;
+  }
+  #profiles {
+    padding-top: 68px;
+  }
+  .lab-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 7%;
+  }
+  .lab-layout p:not(.eyebrow) {
+    color: #c3d1e6;
+    margin: 20px 0;
+  }
+  .radio,
+  .topology,
+  .metrics {
+    background:
+      radial-gradient(#34547788 1px, transparent 1px) center/18px 18px,
+      #0b2141;
+    border: 1px solid #29476d;
+    border-radius: 16px;
+    color: white;
+  }
+  .radio {
+    padding: 6%;
+  }
+  .readouts,
+  .scale,
+  .radio label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+  }
+  .readouts {
+    color: #cad9f2;
+    font-size: 14px;
+  }
+  .readouts strong {
+    display: block;
+    color: var(--cyan);
+    font-size: clamp(20px, 2.4vw, 34px);
+    letter-spacing: -0.04em;
+  }
+  .radio svg {
+    display: block;
+    margin: 25px 0;
+    width: 100%;
+  }
+  .radio input {
+    width: 100%;
+    margin: 12px 0;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+  .radio button {
+    border: 0;
+    color: var(--cyan);
+    background: none;
+    text-decoration: underline;
+  }
+  .scale {
+    color: #bfcee1;
+    font-size: 12px;
+  }
+  .preview,
+  .topology {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .metrics {
+    height: auto;
+    aspect-ratio: 300/110;
+    border-radius: 10px;
+    color: var(--cyan);
+  }
+  .job:not(.compact) {
+    border-left: 2px solid #cbdcf5;
+  }
+  .job:not(.compact) .job-date {
+    padding-left: 22px;
+  }
+  .job:not(.compact):before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--blue);
+    border-radius: 50%;
+    position: absolute;
+    top: 33px;
+    left: -6px;
+  }
+  @media (max-width: 850px) {
+    .hero-grid,
+    .lab-layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .hero-grid {
+      padding: 45px 0 20px;
+    }
+    .hero {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 78%, #093573, transparent),
+        var(--night);
+    }
+    .stack {
+      margin: 0 auto;
+    }
+    .job:not(.compact) {
+      padding-left: 20px;
+    }
+    .job:not(.compact) .job-date {
+      padding-left: 0;
+    }
+    #profiles {
+      padding-top: 44px;
+    }
+  }
+  @media (max-width: 420px) {
+    nav {
+      font-size: 12px;
+    }
+    .location {
+      font-size: 11px;
+    }
+    .hero .button {
+      padding: 11px 9px;
+      font-size: 13px;
+    }
+    .radio {
+      padding: 14px;
+    }
+    .readouts {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+@media print {
+  #lab,
+  .preview,
+  .topology {
+    display: none !important;
+  }
+}
